@@ -1,123 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>touou</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #09080c;
-      --bg-accent: #181326;
-      --text-color: #ebe6f5;
-      --glow-color: rgba(157, 123, 216, 0.35);
-      --border-subtle: rgba(157, 123, 216, 0.15);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      height: 100vh;
-      width: 100vw;
-      background-color: var(--bg-dark);
-      background-image: radial-gradient(circle at center, var(--bg-accent) 0%, var(--bg-dark) 75%);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      font-family: 'Cinzel', Georgia, serif;
-      user-select: none;
-    }
-
-    /* Subtle dark vignette / shadow border */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.85);
-      pointer-events: none;
-    }
-
-    main {
-      position: relative;
-      padding: 2rem 3rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    /* Minimalist corner accents */
-    main::before,
-    main::after {
-      content: "";
-      position: absolute;
-      width: 12px;
-      height: 12px;
-      border-color: var(--border-subtle);
-      border-style: solid;
-      transition: border-color 0.6s ease, transform 0.6s ease;
-    }
-
-    main::before {
-      top: 0;
-      left: 0;
-      border-width: 1px 0 0 1px;
-    }
-
-    main::after {
-      bottom: 0;
-      right: 0;
-      border-width: 0 1px 1px 0;
-    }
-
-    h1 {
-      color: var(--text-color);
-      font-size: clamp(2rem, 5vw, 3.25rem);
-      font-weight: 400;
-      letter-spacing: 0.45em;
-      padding-left: 0.45em; /* Offsets trailing letter-spacing for true centering */
-      text-transform: lowercase;
-      text-shadow: 0 0 24px var(--glow-color);
-      animation: breathe 6s ease-in-out infinite;
-      transition: text-shadow 0.4s ease, color 0.4s ease;
-    }
-
-    main:hover h1 {
-      color: #ffffff;
-      text-shadow: 0 0 32px rgba(178, 145, 238, 0.65);
-    }
-
-    main:hover::before {
-      border-color: rgba(157, 123, 216, 0.4);
-      transform: translate(-3px, -3px);
-    }
-
-    main:hover::after {
-      border-color: rgba(157, 123, 216, 0.4);
-      transform: translate(3px, 3px);
-    }
-
-    @keyframes breathe {
-      0%, 100% {
-        opacity: 0.82;
-        text-shadow: 0 0 18px rgba(157, 123, 216, 0.25);
-      }
-      50% {
-        opacity: 1;
-        text-shadow: 0 0 28px rgba(157, 123, 216, 0.45);
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060409">
+<title>touou</title>
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-  <main>
+<main>
+  <img src="satella.webp" alt="Satella in a violet hood, hands clasped">
+  <canvas class="dust" aria-hidden="true"></canvas>
+  <header>
     <h1>touou</h1>
-  </main>
+    <svg viewBox="0 0 220 20" aria-hidden="true">
+      <path d="M0 10H91M129 10H220" stroke="currentColor" opacity=".45"/>
+      <path fill="currentColor" d="M110 0Q111 9 120 10Q111 11 110 20Q109 11 100 10Q109 9 110 0M94 10l2-2 2 2-2 2zm28 0 2-2 2 2-2 2z"/>
+    </svg>
+    <p lang="ja">愛してる</p>
+  </header>
+  <button type="button" aria-label="Background sound" aria-pressed="false">
+    <span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <small>sound off</small>
+  </button>
+  <button type="button" id="motion" aria-label="Pause motion" title="Pause motion"></button>
+</main>
+<script src="script.js?v=3"></script>
 </body>
 </html>

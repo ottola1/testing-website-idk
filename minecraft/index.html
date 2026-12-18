@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#080610"><title>Minecraft · touou</title>
+<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="style.css">
+<script defer src="sky.js"></script><script defer src="dashboard.js"></script></head>
+<body>
+<header><nav><a href="/" aria-label="touou home">touou</a><span id="sync" role="status">Connecting…</span><button id="refresh" aria-label="Refresh statistics" title="Refresh statistics"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button><button id="motion" aria-label="Pause motion" title="Pause motion">Ⅱ</button></nav>
+<canvas id="sky" aria-hidden="true"></canvas><div class="hero"><div class="kicker"><b>✦</b> touou <span></span> survival</div>
+<h1>minecraft</h1>
+<div class="status"><strong id="state">Checking</strong><span id="version"></span><span id="uptime"></span></div>
+<div id="online"></div></div></header>
+<main>
+<div id="notice" hidden></div>
+<section class="metrics" aria-label="All-time totals">
+<div><small>Players online</small><strong id="count">—</strong></div>
+<div><small>Total playtime</small><strong id="play">—</strong></div>
+<div><small>All-time joins</small><strong id="joins">—</strong></div>
+<div><small>Total deaths</small><strong id="deaths">—</strong></div></section>
+<section class="board"><div class="heading"><h2>Leaderboard</h2><span class="rule"></span><small>All time</small></div>
+<div class="scroll"><table><thead><tr><th>#</th><th><button data-sort="name">Player</button></th><th><button data-sort="play">Playtime</button></th><th><button data-sort="joins">Joins</button></th><th><button data-sort="deaths">Deaths</button></th><th><button data-sort="streak">Streak</button></th><th><button data-sort="best">Best streak</button></th><th><button data-sort="seen">Last seen</button></th></tr></thead><tbody></tbody></table></div>
+<p class="hint">Select a player to view their profile.</p></section>
+<div class="lower">
+<section><div class="heading"><h2>Activity</h2><span class="rule"></span><small>7 days</small></div>
+<p class="hint">Recorded joins · your local time</p><div id="chart"></div></section>
+<section><div class="heading"><h2>Server log</h2><span class="rule"></span><select id="filter" aria-label="Filter events"><option value="">Recent</option><option value="death">Deaths</option><option value="stop">Sessions</option></select></div><div id="events"></div></section>
+</div>
+<footer>✦</footer>
+</main>
+<dialog><button id="close" aria-label="Close profile">×</button><div id="profile"></div></dialog>
+</body></html>

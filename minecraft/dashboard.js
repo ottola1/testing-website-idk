@@ -66,29 +66,68 @@ function activity(target,events){
   line.append(el('i',({join:'+',leave:'−',death:'†'})[e.kind]||'✦'),el('span',labels[e.kind]),el('time',date(e.at)));target.append(line)
  }
 }
-let previousLog='',logKeys=[]
+// Fetch the log independently of the seven-day charts. Keep existing rows on refresh.
+const endpoint='https://mc-api.touou.org/minecraft'
+const log=$('#events')
+let view
 function events(reset=false){
- const target=$('#events')
  const kind=$('#filter').value
- const entries=data.events.filter(e=>!kind||e.kind===kind)
- const signature=JSON.stringify(entries)
- if(!reset&&signature===previousLog)return
- // Preserve the first visible row when new events arrive above it.
- const top=target.getBoundingClientRect().top
- const index=!reset&&target.scrollTop>0
-  ? Array.from(target.children).findIndex(row=>row.getBoundingClientRect().bottom>top) : -1
- const offset=index<0?0:target.children[index].getBoundingClientRect().top-top
- const anchor=logKeys[index]
- const fragment=document.createDocumentFragment()
- activity(fragment,entries)
- target.replaceChildren(fragment)
- previousLog=signature
- logKeys=entries.reverse().map(e=>JSON.stringify(e))
- const next=logKeys.indexOf(anchor)
- if(next>=0)target.scrollTop+=target.children[next].getBoundingClientRect().top-top-offset
- else target.scrollTop=index<0?0:target.scrollHeight
+ if(reset||!view||view.kind!==kind){
+  view={kind,latest:0,oldest:null,revision:-1,more:true,loading:false}
+  log.replaceChildren()
+  log.scrollTop=0
+ }
+ if(!view.loading&&view.revision!==data.revision)loadPage(view,view.oldest!==null)
 }
+async function loadPage(v,newer=false){
+ if(v!==view||v.loading||(!newer&&!v.more))return
+ v.loading=true
+ const revision=data.revision
+ const params=new URLSearchParams({history:'1',kind:v.kind})
+ if(newer)params.set('after',v.latest)
+ else if(v.oldest!==null)params.set('before',v.oldest)
+ try{
+  const res=await fetch(endpoint+'?'+params,{signal:AbortSignal.timeout(9000),credentials:'omit'})
+  if(!res.ok)throw Error()
+  const page=await res.json()
+  if(v!==view)return
+  const rows=page.events
+  log.querySelector('.retry')?.remove()
+  if(rows.length){
+   log.querySelector('.hint')?.remove()
+   const fragment=document.createDocumentFragment()
+   activity(fragment,newer?rows:rows.slice().reverse())
+   if(newer){
+    const height=log.scrollHeight,top=log.scrollTop
+    log.prepend(fragment)
+    if(top>0)log.scrollTop=top+log.scrollHeight-height
+    v.latest=rows.at(-1).id
+   }else{
+    log.append(fragment)
+    if(v.oldest===null)v.latest=rows[0].id
+    v.oldest=rows.at(-1).id
+   }
+  }else if(!log.childElementCount)log.append(el('p','No recorded events yet.','hint'))
+  if(!newer)v.more=page.more
+  if(v.oldest===null||!params.has('before'))v.revision=revision
+  v.loading=false
+  if(newer&&page.more)return loadPage(v,true)
+  if(data.revision!==v.revision)return events()
+  if(v.more&&log.scrollHeight-log.scrollTop-log.clientHeight<130)return loadPage(v)
+ }catch{
+  v.loading=false
+  if(v!==view)return
+  log.querySelector('.retry')?.remove()
+  const retry=el('button','Load events again','retry')
+  retry.onclick=()=>loadPage(v,newer)
+  log.append(retry)
+ }
+}
+log.addEventListener('scroll',()=>{
+ if(view?.more&&!log.querySelector('.retry')&&log.scrollHeight-log.scrollTop-log.clientHeight<130)loadPage(view)
+},{passive:true})
 $('#filter').onchange=()=>{if(data)events(true)}
+
 function chart(){
  const target=$('#chart');target.replaceChildren()
  daysChart(target,(a,b)=>data.events.filter(e=>e.kind==='join'&&e.at>=a&&e.at<b).length,false)
@@ -141,9 +180,10 @@ async function load(){
  if(busy||document.hidden)return
  busy=true;$('#refresh').disabled=true
  try{
-  const res=await fetch('https://mc-api.touou.org/minecraft',{signal:AbortSignal.timeout(9000),credentials:'omit'})
+  const res=await fetch(endpoint+(data?'?revision='+data.revision:''),{signal:AbortSignal.timeout(9000),credentials:'omit'})
   if(!res.ok)throw Error()
   const next=await res.json()
+  if(data&&next.revision===data.revision&&!next.events)next.events=data.events
   if(!Array.isArray(next.players)||!Array.isArray(next.events))throw Error()
   data=next;failed=false
  }catch{failed=true}
@@ -153,4 +193,3 @@ async function load(){
 }
 $('#refresh').onclick=load;document.addEventListener('visibilitychange',load)
 setInterval(load,30000);load()
-

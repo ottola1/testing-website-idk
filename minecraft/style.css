@@ -99,3 +99,4 @@ th:nth-child(n+5),td:nth-child(n+5){display:none}
 dialog{max-height:90svh;overflow:auto}
 #online button{min-height:22px}
 @media(max-width:470px){dialog{padding:21px}.hero{padding-top:56px}.status{gap:9px}#sync{max-width:130px;text-align:right}.event time{font-size:11px}}
+#events .event{content-visibility:auto;contain-intrinsic-size:auto 19px}#events .retry{color:var(--violet);padding:10px}

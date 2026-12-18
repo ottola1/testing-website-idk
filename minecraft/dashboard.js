@@ -66,12 +66,29 @@ function activity(target,events){
   line.append(el('i',({join:'+',leave:'−',death:'†'})[e.kind]||'✦'),el('span',labels[e.kind]),el('time',date(e.at)));target.append(line)
  }
 }
-function events(){
- const target=$('#events');target.replaceChildren()
+let previousLog='',logKeys=[]
+function events(reset=false){
+ const target=$('#events')
  const kind=$('#filter').value
- activity(target,data.events.filter(e=>!kind||e.kind===kind).slice(-6))
+ const entries=data.events.filter(e=>!kind||e.kind===kind)
+ const signature=JSON.stringify(entries)
+ if(!reset&&signature===previousLog)return
+ // Preserve the first visible row when new events arrive above it.
+ const top=target.getBoundingClientRect().top
+ const index=!reset&&target.scrollTop>0
+  ? Array.from(target.children).findIndex(row=>row.getBoundingClientRect().bottom>top) : -1
+ const offset=index<0?0:target.children[index].getBoundingClientRect().top-top
+ const anchor=logKeys[index]
+ const fragment=document.createDocumentFragment()
+ activity(fragment,entries)
+ target.replaceChildren(fragment)
+ previousLog=signature
+ logKeys=entries.reverse().map(e=>JSON.stringify(e))
+ const next=logKeys.indexOf(anchor)
+ if(next>=0)target.scrollTop+=target.children[next].getBoundingClientRect().top-top-offset
+ else target.scrollTop=index<0?0:target.scrollHeight
 }
-$('#filter').onchange=()=>{if(data)events()}
+$('#filter').onchange=()=>{if(data)events(true)}
 function chart(){
  const target=$('#chart');target.replaceChildren()
  daysChart(target,(a,b)=>data.events.filter(e=>e.kind==='join'&&e.at>=a&&e.at<b).length,false)

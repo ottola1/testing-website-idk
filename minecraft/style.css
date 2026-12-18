@@ -60,6 +60,10 @@ tbody tr:first-child td:first-child{color:#ffdc91}
 .day div{background:linear-gradient(#cda5ff,#6639b052);min-height:2px;border-radius:4px 4px 0 0;margin:6px auto 10px;max-width:38px}
 .event{padding:11px 0;gap:10px;border-bottom:1px solid var(--line);font-size:14px}
 .event time{margin-left:auto;color:var(--dim);font-size:12px;white-space:nowrap}
+#events{max-height:252px;overflow-y:auto;overflow-anchor:none;scrollbar-width:thin;scrollbar-color:#9773bb #191226}
+#events:focus-visible{outline:1px solid var(--violet);outline-offset:4px}
+#events .event{line-height:19px;padding-right:10px}
+#events .event span{overflow-wrap:anywhere}
 .event i{color:var(--violet);font-style:normal}
 select{background:#110d1b;border:1px solid var(--line);padding:7px;border-radius:6px;max-width:128px}
 footer{text-align:center;margin:48px;color:var(--violet)}

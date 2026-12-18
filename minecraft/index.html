@@ -4,8 +4,8 @@
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://mc-api.touou.org; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="theme-color" content="#080610"><title>Minecraft · touou</title>
-<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="style.css">
-<script defer src="sky.js"></script><script defer src="dashboard.js?v=2"></script></head>
+<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="style.css?v=3">
+<script defer src="sky.js"></script><script defer src="dashboard.js?v=3"></script></head>
 <body>
 <header><nav><a href="/" aria-label="touou home">touou</a><span id="sync" role="status">Connecting…</span><button id="refresh" aria-label="Refresh statistics" title="Refresh statistics"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button><button id="motion" aria-label="Pause motion" title="Pause motion">Ⅱ</button></nav>
 <canvas id="sky" aria-hidden="true"></canvas><div class="hero"><div class="kicker"><b>✦</b> touou <span></span> survival</div>
@@ -25,7 +25,7 @@
 <div class="lower">
 <section><div class="heading"><h2>Activity</h2><span class="rule"></span><small>7 days</small></div>
 <p class="hint">Recorded joins · your local time</p><div id="chart"></div></section>
-<section><div class="heading"><h2>Server log</h2><span class="rule"></span><select id="filter" aria-label="Filter events"><option value="">Recent</option><option value="death">Deaths</option><option value="stop">Sessions</option></select></div><div id="events"></div></section>
+<section><div class="heading"><h2 id="log-title">Server log</h2><span class="rule"></span><select id="filter" aria-label="Filter events"><option value="">Recent</option><option value="death">Deaths</option><option value="stop">Sessions</option></select></div><div id="events" role="region" aria-labelledby="log-title" tabindex="0"></div></section>
 </div>
 <footer>✦</footer>
 </main>

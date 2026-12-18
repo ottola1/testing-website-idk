@@ -1,4 +1,7 @@
 'use strict'
+if(location.protocol==='http:') location.replace('https://touou.org/minecraft/')
+// Clear the previous dashboard's persistent activity cache on upgrade.
+try{localStorage.removeItem('mc.stats')}catch{}
 const $=s=>document.querySelector(s)
 const el=(tag,txt,cls)=>{const a=document.createElement(tag);if(txt!=null)a.textContent=txt;if(cls)a.className=cls;return a}
 let data,sort='play',direction=-1,selected,failed=false,busy=false
@@ -11,6 +14,15 @@ const active=p=>Boolean(data.start&&!stale()&&p.since)
 function avatar(name){
  const a=el('canvas',null,'avatar');a.width=a.height=8;a.setAttribute('aria-hidden','true')
  const c=a.getContext('2d')
+ const pixels=data.players.find(p=>p.name===name)?.head
+ if(typeof pixels==='string' && /^[a-f0-9]{384}$/.test(pixels)){
+  for(let i=0;i<64;i++){
+   c.fillStyle='#'+pixels.slice(i*6,i*6+6)
+   c.fillRect(i%8,Math.floor(i/8),1,1)
+  }
+  return a
+ }
+ // Keep a local placeholder if a skin is missing or still being refreshed.
  let h=0;for(let ch of name)h=(h*31+ch.charCodeAt(0))>>>0
  const pal=['#','hsl('+h%360+' 32% 26%)','hsl('+h%360+' 41% 43%)',['#efbe99','#edb693','#d79871','#af7656'][h%4],'#fffbef','hsl('+(h+126)%360+' 58% 40%)','#945844','#241a2d']
  const lines=['11122211','12111221',['11213111','11111311','13311111'][h%3],'13333331','14533541','33366333','13333331','22111122']
@@ -117,13 +129,11 @@ async function load(){
   const next=await res.json()
   if(!Array.isArray(next.players)||!Array.isArray(next.events))throw Error()
   data=next;failed=false
-  try{localStorage.setItem('mc.stats',JSON.stringify(data))}catch{}
  }catch{failed=true}
  finally{busy=false;$('#refresh').disabled=false}
  if(data)render()
  else{$('#notice').hidden=false;$('#notice').textContent='Statistics are temporarily unavailable. Use the refresh button to try again.';$('#sync').textContent='Unavailable';$('#state').textContent='Unknown'}
 }
-try{data=JSON.parse(localStorage.getItem('mc.stats'));if(data)render()}catch{data=null}
 $('#refresh').onclick=load;document.addEventListener('visibilitychange',load)
 setInterval(load,30000);load()
 

@@ -52,7 +52,7 @@ tbody tr{cursor:pointer;transition:background .18s}
 tbody tr:hover{background:#b180f210}
 tbody tr:first-child td:first-child{color:#ffdc91}
 .who{gap:12px;font-weight:500}
-.avatar{image-rendering:pixelated;width:32px;height:32px;border-radius:5px}
+.avatar{image-rendering:pixelated;width:32px;height:32px;border-radius:2px}
 .hint,footer{font-size:13px;color:#a89bbd}
 .lower{display:grid;grid-template-columns:1fr 1.15fr;gap:7%}
 #chart{display:flex;height:154px;gap:4%;align-items:end}

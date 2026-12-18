@@ -1,2 +1,24 @@
 tmp_images/
 tmp_audio/
+
+# Local server data, authentication and build tool state
+.env
+.env.*
+!.env.example
+discord-webhook.txt
+website-key.txt
+*.sqlite*
+*.db
+*.db-*
+*.pem
+*.key
+.wrangler/
+node_modules/
+server.properties
+usercache.json
+whitelist.json
+ops.json
+banned-*.json
+logs/
+backups/
+world/
